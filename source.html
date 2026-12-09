@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кондитерская на Родионова, 8 — торты Ольги Лазаревой, Челябинск</title>
+<meta name="description" content="Кондитерская Ольги Лазаревой в Челябинске: свадебные и муссовые торты, бенто, пирожные, макаронс, подарочные наборы. Ул. Родионова, 8.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+  Исходник сайта. Картинки подключаются из папки img/.
+  Готовый index.html собирается скриптом build.py: он встраивает фото прямо в файл,
+  чтобы сайт открывался даже без папки img.
+*/
+:root{
+  --ink:#04241C;        /* почти чёрный изумруд — основной фон */
+  --deep:#073326;       /* поверхность */
+  --emerald:#0B6E4F;    /* сочный изумруд */
+  --emerald-2:#0E8A62;
+  --gold:#E3B04B;
+  --gold-soft:#F1D08A;
+  --berry:#D6336C;
+  --bone:#F4EBDD;       /* светлый текст */
+  --bone-dim:#B8B3A6;
+  --line:rgba(241,208,138,.22);
+  --display:"Cormorant Garamond",Georgia,serif;
+  --brut:"Oswald","Arial Narrow",sans-serif;
+  --sans:"Manrope",system-ui,sans-serif;
+  --gutter:clamp(18px,4.5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font:400 16.5px/1.7 var(--sans);color:var(--bone);background:var(--ink);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+::selection{background:var(--gold);color:var(--ink)}
+
+/* зернистость поверх всего — «дорогая» фактура */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- кнопки ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;gap:16px;overflow:hidden;isolation:isolate;
+  padding:19px 30px 18px;border:1px solid var(--gold);color:var(--bone);text-decoration:none;cursor:pointer;background:transparent;
+  font:500 14px/1 var(--brut);letter-spacing:.22em;text-transform:uppercase;transition:color .45s cubic-bezier(.7,0,.2,1)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.btn:hover{color:var(--ink)}
+.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.btn .arr{position:relative;width:34px;height:1px;background:currentColor;transition:width .45s cubic-bezier(.7,0,.2,1)}
+.btn .arr::after{content:"";position:absolute;right:0;top:-4px;width:9px;height:9px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.btn:hover .arr{width:54px}
+.btn.solid{background:var(--gold);color:var(--ink)}
+.btn.solid::before{background:var(--bone)}
+.btn.berry{border-color:var(--berry);background:var(--berry);color:#fff}
+.btn.berry::before{background:var(--bone)}
+.btn.berry:hover{color:var(--ink)}
+/* уголки-«скобы» вокруг кнопки */
+.btn.corners::after{content:"";position:absolute;inset:-7px;border:1px solid transparent;pointer-events:none;
+  background:linear-gradient(var(--gold),var(--gold)) 0 0/12px 1px,linear-gradient(var(--gold),var(--gold)) 0 0/1px 12px,
+             linear-gradient(var(--gold),var(--gold)) 100% 100%/12px 1px,linear-gradient(var(--gold),var(--gold)) 100% 100%/1px 12px;background-repeat:no-repeat;
+  opacity:0;transition:opacity .3s,inset .3s}
+.btn.corners:hover::after{opacity:1;inset:-11px}
+.btn.corners{overflow:visible}
+.btn.corners::before{inset:0}
+
+.link{font:500 13px/1 var(--brut);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--gold-soft);
+  padding-bottom:6px;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;transition:background-size .4s}
+.link:hover{background-size:100% 1px}
+
+/* ---------- навигация ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:22px var(--gutter);transition:background .35s,padding .35s,border-color .35s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(4,36,28,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px var(--gutter);border-color:var(--line)}
+.brand{text-decoration:none;line-height:1;display:flex;flex-direction:column;gap:5px}
+.brand b{font:700 19px/1 var(--display);letter-spacing:.2em}
+.brand i{font:500 10.5px/1 var(--brut);font-style:normal;letter-spacing:.42em;color:var(--gold)}
+.nav ul{display:flex;align-items:center;gap:34px;list-style:none}
+.nav ul a:not(.btn){font:400 13px/1 var(--brut);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--bone-dim);transition:color .2s}
+.nav ul a:not(.btn):hover{color:var(--gold-soft)}
+.nav .btn{padding:13px 18px 12px;font-size:12px}
+.burger{display:none;background:none;border:0;cursor:pointer;width:34px;height:22px;position:relative;z-index:2}
+.burger span,.burger::before,.burger::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:var(--bone);transition:.3s}
+.burger::before{top:0}.burger span{top:10px}.burger::after{bottom:0}
+.burger.x::before{top:10px;transform:rotate(45deg)}.burger.x span{opacity:0}.burger.x::after{bottom:10.5px;transform:rotate(-45deg)}
+
+/* ---------- заставка ---------- */
+.hero{height:200vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;text-align:center}
+.stage-bg{position:absolute;inset:0;background:url(img/zal.jpg) center 62%/cover no-repeat;transform:scale(calc(1.14 - var(--p,0)*.14))}
+.stage-shade{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(4,36,28,.6) 0%,rgba(4,36,28,calc(.12 + var(--p,0)*.5)) 40%,rgba(4,36,28,calc(.25 + var(--p,0)*.5)) 70%,var(--ink) 100%)}
+.stage-inner{position:relative;z-index:2;padding:110px 20px 60px;transform:translateY(calc(var(--p,0)*-9vh))}
+.sign{display:inline-block;position:relative;padding:38px 58px 34px;
+  background:rgba(11,110,79,.36);backdrop-filter:blur(7px) saturate(1.2);-webkit-backdrop-filter:blur(7px) saturate(1.2);
+  border:1px solid rgba(241,208,138,.55);box-shadow:0 30px 80px rgba(0,0,0,.35),inset 0 0 0 7px rgba(241,208,138,.1);
+  animation:rise 1.2s .2s both}
+.sign h1{font:700 clamp(38px,7vw,88px)/1 var(--display);letter-spacing:.14em;margin-right:-.14em;color:var(--gold-soft);text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.sign .addr{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px;
+  font:600 clamp(15px,1.9vw,24px)/1 var(--brut);letter-spacing:.42em;margin-right:-.42em;text-transform:uppercase;color:#fff}
+.sign .addr::before,.sign .addr::after{content:"";width:clamp(24px,5vw,70px);height:1px;background:var(--gold)}
+.sign .addr::after{margin-left:-.42em}
+.stage-copy{max-width:600px;margin:34px auto 0;animation:rise 1.2s .5s both}
+.stage-copy p{font-size:18px;text-shadow:0 1px 12px rgba(0,0,0,.5);margin-bottom:30px}
+.stage-btns{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.stage-meta{position:absolute;z-index:2;bottom:28px;left:var(--gutter);right:var(--gutter);display:flex;justify-content:space-between;align-items:end;
+  font:400 12px/1.4 var(--brut);letter-spacing:.3em;text-transform:uppercase;color:var(--bone-dim);opacity:calc(1 - var(--p,0)*3)}
+.scroll-line{width:1px;height:56px;background:linear-gradient(var(--gold),transparent);animation:drip 2s infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+
+/* ---------- бегущие ленты ---------- */
+.ribbons{position:relative;height:190px;overflow:hidden;margin:-40px 0 0;z-index:3}
+.ribbon{position:absolute;left:-5%;right:-5%;white-space:nowrap;display:flex;padding:16px 0}
+.ribbon .track{display:flex;flex-shrink:0;animation:run 38s linear infinite}
+.ribbon span{font:600 30px/1 var(--brut);letter-spacing:.14em;text-transform:uppercase;padding-right:44px;display:inline-flex;align-items:center;gap:44px}
+.ribbon span::after{content:"✦";font-size:18px}
+.r1{top:46px;background:var(--gold);color:var(--ink);transform:rotate(-3deg)}
+.r2{top:70px;background:var(--emerald);color:var(--bone);transform:rotate(2.2deg)}
+.r2 .track{animation-direction:reverse;animation-duration:46s}
+.r2 span{-webkit-text-stroke:0}
+@keyframes run{to{transform:translateX(-100%)}}
+
+/* ---------- общие разделы ---------- */
+section.block{padding:clamp(80px,12vw,150px) var(--gutter)}
+.head{max-width:1240px;margin:0 auto 56px;display:grid;grid-template-columns:1fr minmax(0,420px);gap:24px 60px;align-items:end}
+.kicker{display:flex;align-items:center;gap:14px;font:500 13px/1 var(--brut);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.kicker::before{content:"";width:46px;height:1px;background:var(--gold)}
+.head h2{font:600 clamp(48px,8vw,112px)/.92 var(--display);letter-spacing:-.01em}
+.head h2 em{font-style:italic;color:var(--gold-soft);font-weight:500}
+.head p{color:var(--bone-dim)}
+.inner{max-width:1240px;margin:0 auto}
+
+/* ---------- ассортимент ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:6px 34px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.tabs button{all:unset;cursor:pointer;padding:14px 0 16px;margin-bottom:-1px;border-bottom:2px solid transparent;
+  font:500 14px/1 var(--brut);letter-spacing:.2em;text-transform:uppercase;color:var(--bone-dim);transition:color .2s,border-color .2s}
+.tabs button:hover{color:var(--bone)}
+.tabs button[aria-pressed="true"]{color:var(--gold-soft);border-color:var(--gold)}
+.tabs sup{font-size:10px;margin-left:4px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:64px 34px}
+.item{position:relative}
+.item[hidden]{display:none}
+.item .pic{position:relative;aspect-ratio:4/5}
+.item .pic::before{content:"";position:absolute;inset:0;border:1px solid var(--gold);transform:translate(0,0);transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:0}
+.item:hover .pic::before{transform:translate(12px,12px)}
+.item .pic .clip{position:relative;z-index:1;height:100%;overflow:hidden;background:var(--deep)}
+.item .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1),filter .6s;filter:saturate(.92)}
+.item:hover .pic img{transform:scale(1.07);filter:saturate(1.08)}
+.item .no{position:absolute;z-index:2;top:-22px;right:14px;font:700 64px/1 var(--display);color:transparent;-webkit-text-stroke:1px var(--gold-soft)}
+.item .tag{position:absolute;z-index:2;left:0;bottom:0;background:var(--ink);padding:9px 14px 8px;font:500 11px/1 var(--brut);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.item h3{font:600 31px/1.05 var(--display);margin:24px 0 8px}
+.item p{color:var(--bone-dim);font-size:15px}
+.item .price{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.item .price b{font:500 22px/1 var(--brut);letter-spacing:.04em;color:var(--gold-soft)}
+.item .price small{font:400 12px/1.3 var(--brut);letter-spacing:.12em;text-transform:uppercase;color:var(--bone-dim);text-align:right}
+.item.wide{grid-column:span 2}
+.item.wide .pic{aspect-ratio:auto;height:100%;min-height:520px}
+.item.wide{display:grid;grid-template-rows:1fr auto}
+
+/* меню-прайс */
+.menu-board{margin-top:clamp(90px,12vw,150px);border:1px solid var(--line);position:relative;padding:clamp(40px,6vw,80px) clamp(22px,6vw,80px)}
+.menu-board::before{content:"";position:absolute;inset:10px;border:1px solid rgba(241,208,138,.1);pointer-events:none}
+.menu-board h3{font:600 clamp(40px,6vw,76px)/1 var(--display);text-align:center}
+.menu-board h3 em{color:var(--gold-soft);font-weight:500}
+.menu-board .sub{text-align:center;font:400 12px/1 var(--brut);letter-spacing:.3em;text-transform:uppercase;color:var(--bone-dim);margin:16px 0 50px}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:20px 80px}
+.mgroup h4{font:500 13px/1 var(--brut);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:16px 0 14px;display:flex;gap:14px;align-items:center}
+.mgroup h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.row{display:flex;align-items:baseline;gap:10px;padding:9px 0}
+.row .n{font:500 21px/1.2 var(--display)}
+.row .n small{display:block;font:400 13px/1.4 var(--sans);color:var(--bone-dim)}
+.row .d{flex:1;border-bottom:1px dotted rgba(241,208,138,.35);transform:translateY(-5px);min-width:16px}
+.row .p{font:500 16px/1 var(--brut);letter-spacing:.06em;color:var(--gold-soft);white-space:nowrap}
+.fill{margin-top:46px;padding-top:34px;border-top:1px solid var(--line);text-align:center}
+.fill h4{font:500 13px/1 var(--brut);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.fill p{font:italic 500 clamp(20px,2.4vw,28px)/1.5 var(--display);color:var(--bone)}
+.fill p span{color:var(--gold);margin:0 12px;font-style:normal}
+
+/* как заказать */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(80px,10vw,130px);border-top:1px solid var(--line)}
+.step{padding:40px 34px 10px 0;position:relative}
+.step+.step{padding-left:34px;border-left:1px solid var(--line)}
+.step .num{font:700 96px/.8 var(--display);color:transparent;-webkit-text-stroke:1px var(--gold);margin-bottom:22px}
+.step h4{font:600 28px/1.1 var(--display);margin-bottom:10px}
+.step p{color:var(--bone-dim);font-size:15px}
+
+/* ---------- обо мне ---------- */
+.about-sec{background:var(--deep);position:relative;overflow:hidden}
+.about-sec .bigword{position:absolute;right:-2vw;top:40px;font:700 clamp(120px,22vw,340px)/.8 var(--display);color:transparent;-webkit-text-stroke:1px rgba(241,208,138,.12);pointer-events:none;white-space:nowrap}
+.about{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,7vw,110px);align-items:center;position:relative}
+.slot{position:relative;aspect-ratio:4/5}
+.slot::before{content:"";position:absolute;inset:0;border:1px solid var(--gold);transform:translate(-18px,18px)}
+.slot .ph{position:relative;height:100%;display:grid;place-items:center;text-align:center;padding:30px;
+  background:repeating-linear-gradient(135deg,rgba(241,208,138,.05) 0 16px,transparent 16px 32px),var(--emerald);
+  border:1px dashed rgba(241,208,138,.6)}
+.slot .ph b{display:block;font:600 30px/1.1 var(--display);margin:14px 0 8px}
+.slot .ph small{font:400 12px/1.5 var(--brut);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft)}
+.slot .ph svg{margin:0 auto;opacity:.8}
+.about-text h2{font:600 clamp(48px,7vw,96px)/.92 var(--display);margin-bottom:34px}
+.about-text h2 em{display:block;font-style:italic;font-weight:500;color:var(--gold-soft)}
+.about-text p{margin-bottom:18px;color:#DCD5C7;font-size:17px}
+.quote{margin:34px 0;padding:6px 0 6px 28px;border-left:2px solid var(--gold);font:italic 500 clamp(24px,2.6vw,32px)/1.35 var(--display);color:var(--bone)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:30px}
+.fact{padding:22px 18px 0 0}
+.fact+.fact{padding-left:18px;border-left:1px solid var(--line)}
+.fact b{display:block;font:500 15px/1.2 var(--brut);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:6px}
+.fact span{font-size:14px;color:var(--bone-dim)}
+
+/* ---------- отзывы: торт по кусочкам ---------- */
+.reviews{background:radial-gradient(90% 70% at 28% 50%,#0A4534 0%,var(--ink) 70%)}
+.taste{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,6vw,100px);align-items:center}
+.cake-box{position:relative;max-width:600px;width:100%;margin:0 auto}
+.cake-box svg{width:100%;height:auto;overflow:visible;display:block}
+.slice{cursor:pointer;outline:none;transition:transform .7s cubic-bezier(.2,.85,.25,1)}
+.slice .lift{transition:filter .4s}
+.slice:hover .lift{filter:brightness(1.12)}
+.slice.out .lift{filter:brightness(1.1) drop-shadow(0 18px 18px rgba(0,0,0,.55))}
+.slice:focus-visible .cut{stroke:#fff;stroke-width:2}
+.numeral{font:500 15px var(--brut);letter-spacing:.1em;fill:var(--bone-dim);transition:fill .3s}
+.numeral.on{fill:var(--gold-soft)}
+.tell{position:relative}
+.tell .count{display:flex;align-items:baseline;gap:14px;font:500 13px/1 var(--brut);letter-spacing:.3em;text-transform:uppercase;color:var(--bone-dim)}
+.tell .count b{font:700 64px/1 var(--display);letter-spacing:0;color:var(--gold-soft)}
+.tell blockquote{font:italic 500 clamp(28px,3.2vw,42px)/1.25 var(--display);margin:30px 0 30px;min-height:3.75em;color:var(--bone)}
+.tell blockquote::before{content:"«";color:var(--gold)}
+.tell blockquote::after{content:"»";color:var(--gold)}
+.tell .who{font:500 15px/1.3 var(--brut);letter-spacing:.24em;text-transform:uppercase}
+.tell .who small{display:block;margin-top:6px;font:400 12px/1 var(--brut);letter-spacing:.24em;color:var(--bone-dim)}
+.tell .todo-note{display:inline-block;margin-top:22px;padding:8px 12px;border:1px dashed rgba(227,176,75,.7);font:400 11.5px/1.3 var(--brut);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.tell .ctrl{display:flex;align-items:center;gap:22px;margin-top:40px}
+.tell .ctrl button{all:unset;cursor:pointer;width:58px;height:58px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);transition:background .3s,color .3s}
+.tell .ctrl button:hover{background:var(--gold);color:var(--ink)}
+.tell .bar{flex:1;height:1px;background:var(--line);position:relative}
+.tell .bar i{position:absolute;left:0;top:-1px;height:3px;background:var(--gold);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.tell.swap blockquote,.tell.swap .who{animation:fadein .6s both}
+@keyframes fadein{from{opacity:0;transform:translateY(12px)}}
+.hint{margin-top:26px;text-align:center;font:400 12px/1 var(--brut);letter-spacing:.3em;text-transform:uppercase;color:var(--bone-dim)}
+
+/* ---------- контакты ---------- */
+.contacts{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:stretch}
+.bigaddr{font:600 clamp(56px,8.5vw,128px)/.88 var(--display);margin-bottom:40px}
+.bigaddr em{display:block;font-style:italic;font-weight:500;color:var(--gold-soft)}
+.bigaddr small{display:block;font:500 14px/1 var(--brut);letter-spacing:.36em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.crow{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.crow:last-of-type{border-bottom:1px solid var(--line)}
+.crow b{font:500 12px/1.6 var(--brut);letter-spacing:.26em;text-transform:uppercase;color:var(--bone-dim)}
+.crow a,.crow span{font:500 19px/1.4 var(--sans);text-decoration:none;color:var(--bone)}
+.crow a:hover{color:var(--gold-soft)}
+.crow .soon{color:var(--gold);font-style:italic}
+.cbtns{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+.mapbox{position:relative;min-height:480px}
+.mapbox::before{content:"";position:absolute;inset:0;border:1px solid var(--gold);transform:translate(16px,16px)}
+.mapbox .m{position:relative;height:100%;min-height:480px;background:var(--deep);overflow:hidden}
+.mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.75) contrast(1.05)}
+
+footer{border-top:1px solid var(--line);padding:46px var(--gutter);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
+  font:400 12px/1.6 var(--brut);letter-spacing:.24em;text-transform:uppercase;color:var(--bone-dim)}
+footer a{text-decoration:none}
+
+/* появление */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.grid .item:nth-child(3n+2).rv{transition-delay:.12s}
+.grid .item:nth-child(3n).rv{transition-delay:.24s}
+
+@media (max-width:1000px){
+  .grid{grid-template-columns:1fr 1fr}
+  .item.wide{grid-column:span 2}
+  .head,.about,.taste,.contacts{grid-template-columns:1fr}
+  .mcols{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .nav.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(4,36,28,.97)}
+  .nav ul{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;flex-direction:column;justify-content:center;gap:30px;background:var(--ink);
+    visibility:hidden;opacity:0;transform:translateY(-24px);transition:opacity .4s,transform .5s cubic-bezier(.7,0,.2,1),visibility .4s}
+  .nav ul.open{visibility:visible;opacity:1;transform:none}
+  .nav ul a:not(.btn){font-size:20px;color:var(--bone)}
+  .burger{display:block}
+  .grid{grid-template-columns:1fr;gap:56px}
+  .item.wide{grid-column:auto}
+  .item.wide .pic{min-height:0;aspect-ratio:4/5}
+  .steps{grid-template-columns:1fr}
+  .step,.step+.step{padding:34px 0 10px;border-left:0;border-top:1px solid var(--line)}
+  .step:first-child{border-top:0}
+  .sign{padding:26px 18px 24px;max-width:100%}
+  .sign h1{font-size:clamp(28px,9.4vw,46px);letter-spacing:.06em;margin-right:-.06em}
+  .sign .addr{letter-spacing:.26em;margin-right:-.26em;gap:10px;font-size:14px}
+  .stage-copy p{font-size:16px}
+  .stage-meta span:first-child{display:none}
+  .ribbon span{font-size:22px}
+  .facts{grid-template-columns:1fr}
+  .fact+.fact{padding-left:0;border-left:0}
+  .crow{grid-template-columns:1fr;gap:4px}
+  .slot{max-width:380px;margin-left:18px}
+  .mapbox,.mapbox .m{min-height:340px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .hero{height:auto}.stage{position:relative}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top"><b>КОНДИТЕРСКАЯ</b><i>НА РОДИОНОВА, 8</i></a>
+  <button class="burger" id="burger" aria-label="Меню"><span></span></button>
+  <ul id="links">
+    <li><a href="#menu">Ассортимент</a></li>
+    <li><a href="#about">Обо мне</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+    <li><a href="tel:+79193085957" class="btn solid">Заказать торт</a></li>
+  </ul>
+</nav>
+
+<!-- ============ ЗАСТАВКА ============ -->
+<header class="hero" id="top">
+  <div class="stage" id="stage">
+    <div class="stage-bg" role="img" aria-label="Зал кондитерской на Родионова, 8"></div>
+    <div class="stage-shade"></div>
+    <div class="stage-inner">
+      <div class="sign">
+        <h1>КОНДИТЕРСКАЯ</h1>
+        <div class="addr">на Родионова, 8</div>
+      </div>
+      <div class="stage-copy">
+        <p>Авторские торты и десерты кондитера Ольги Лазаревой. Заходите на кофе с пирожным или закажите торт к празднику.</p>
+        <div class="stage-btns">
+          <a href="#menu" class="btn solid corners">Ассортимент <i class="arr"></i></a>
+          <a href="#contacts" class="btn corners">Как добраться <i class="arr"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="stage-meta"><span>Челябинск · с любовью к деталям</span><div class="scroll-line"></div><span>Торты на заказ</span></div>
+  </div>
+</header>
+
+<div class="ribbons" aria-hidden="true">
+  <div class="ribbon r1"><div class="track"><span>Свадебные торты</span><span>Муссовые торты</span><span>Бенто</span><span>Макаронс</span><span>Candy bar</span><span>Подарочные наборы</span></div><div class="track"><span>Свадебные торты</span><span>Муссовые торты</span><span>Бенто</span><span>Макаронс</span><span>Candy bar</span><span>Подарочные наборы</span></div></div>
+  <div class="ribbon r2"><div class="track"><span>Кофе и десерты</span><span>Родионова, 8</span><span>Бельгийский шоколад</span><span>Ручная работа</span><span>Челябинск</span></div><div class="track"><span>Кофе и десерты</span><span>Родионова, 8</span><span>Бельгийский шоколад</span><span>Ручная работа</span><span>Челябинск</span></div></div>
+</div>
+
+<!-- ============ АССОРТИМЕНТ ============ -->
+<section class="block" id="menu">
+  <div class="head rv">
+    <div><div class="kicker">01 — Витрина</div><h2>Ассорти&shy;мент <em>с витрины</em></h2></div>
+    <p>Свадебные и муссовые торты, бенто, пирожные, печенье и подарочные наборы. Всё делаю вручную, на бельгийском шоколаде и натуральных сливках.</p>
+  </div>
+  <div class="inner">
+    <div class="tabs" id="tabs">
+      <button aria-pressed="true" data-f="all">Всё<sup>10</sup></button>
+      <button aria-pressed="false" data-f="cake">Торты<sup>04</sup></button>
+      <button aria-pressed="false" data-f="sweet">Пирожные и печенье<sup>03</sup></button>
+      <button aria-pressed="false" data-f="gift">Подарки<sup>05</sup></button>
+    </div>
+
+    <div class="grid" id="grid">
+      <article class="item wide rv" data-c="cake">
+        <div class="pic"><div class="clip"><img src="img/svadebnyy.jpg" alt="Трёхъярусный свадебный торт" loading="lazy" style="object-position:center 35%"></div><span class="no">01</span><span class="tag">Свадьба</span></div>
+        <div>
+          <h3>Свадебный торт</h3>
+          <p>Многоярусные торты под стиль вашей свадьбы: от классики с кружевом до смелых идей. Для камерных торжеств добавлю муссовые пирожные, для гостей — печенье и макарон в индивидуальной упаковке.</p>
+          <div class="price"><b>от 3 000 ₽</b><small>за 1 кг</small></div>
+        </div>
+      </article>
+      <article class="item rv" data-c="cake">
+        <div class="pic"><div class="clip"><img src="img/klubnichnyy-limonad.jpg" alt="Муссовый торт Клубничный лимонад" loading="lazy"></div><span class="no">02</span><span class="tag">Муссовый</span></div>
+        <h3>«Клубничный лимонад»</h3>
+        <p>Белый велюровый муссовый торт с шоколадными сердечками. По предварительной брони.</p>
+        <div class="price"><b>3 500 ₽</b><small>за 1 кг</small></div>
+      </article>
+      <article class="item rv" data-c="cake">
+        <div class="pic"><div class="clip"><img src="img/molochnaya-devochka.jpg" alt="Торт Молочная девочка в винтажном стиле" loading="lazy"></div><span class="no">03</span><span class="tag">Бисквитный</span></div>
+        <h3>«Молочная девочка»</h3>
+        <p>Много тонких коржей и нежный крем. Можно с ягодами или шоколадными коржами. Бенто 500 г, а также 1, 1,5 и 2 кг.</p>
+        <div class="price"><b>по запросу</b><small>вес и декор</small></div>
+      </article>
+      <article class="item rv" data-c="cake gift">
+        <div class="pic"><div class="clip"><img src="img/bento.jpg" alt="Муссовый бенто-торт с цветком" loading="lazy"></div><span class="no">04</span><span class="tag">Бенто</span></div>
+        <h3>Муссовый бенто-торт</h3>
+        <p>Маленький торт на подарок. Начинки: фисташка-малина или клубника.</p>
+        <div class="price"><b>1 500 ₽</b><small>400 г</small></div>
+      </article>
+      <article class="item rv" data-c="sweet">
+        <div class="pic"><div class="clip"><img src="img/kapkeyki.jpg" alt="Капкейки с кремовыми цветами" loading="lazy"></div><span class="no">05</span><span class="tag">Капкейки</span></div>
+        <h3>Капкейки</h3>
+        <p>Ванильные и шоколадные, по рецепту легендарной кондитерской Лондона. Для праздника и Candy bar.</p>
+        <div class="price"><b>по запросу</b><small>от количества</small></div>
+      </article>
+      <article class="item rv" data-c="sweet gift">
+        <div class="pic"><div class="clip"><img src="img/madlen.jpg" alt="Печенье мадлен в подарочной коробке" loading="lazy"></div><span class="no">06</span><span class="tag">Печенье</span></div>
+        <h3>Мадлен</h3>
+        <p>Печенье-ракушки по французскому рецепту в молочном и розовом бельгийском шоколаде.</p>
+        <div class="price"><b>от 550 ₽</b><small>4 шт · 6 шт — 850 · 10 шт — 1 350</small></div>
+      </article>
+      <article class="item rv" data-c="gift">
+        <div class="pic"><div class="clip"><img src="img/nabor-1-sentyabrya.jpg" alt="Подарочный набор печенья в круглой коробке" loading="lazy"></div><span class="no">07</span><span class="tag">Подарок</span></div>
+        <h3>Набор печенья</h3>
+        <p>Мадлен, орешки, курабье и сабле в круглой коробке. Подарок учителю, коллегам, близким.</p>
+        <div class="price"><b>2 000 ₽</b><small>950 г</small></div>
+      </article>
+      <article class="item rv" data-c="gift sweet">
+        <div class="pic"><div class="clip"><img src="img/pryanik.jpg" alt="Имбирный пряник Корзинка с яблоками" loading="lazy"></div><span class="no">08</span><span class="tag">Пряник</span></div>
+        <h3>«Корзинка с яблоками»</h3>
+        <p>Имбирный печатный пряник с начинкой, 12×12 см, в белой коробке.</p>
+        <div class="price"><b>500 ₽</b><small>12×12 см</small></div>
+      </article>
+      <article class="item rv" data-c="gift">
+        <div class="pic"><div class="clip"><img src="img/advent.jpg" alt="Адвент-календарь с печеньем" loading="lazy"></div><span class="no">09</span><span class="tag">Сезон</span></div>
+        <h3>Адвент-календарь</h3>
+        <p>Печенье, конфеты и бельгийский шоколад — по сладости на каждый день до Нового года.</p>
+        <div class="price"><b>2 000 ₽</b><small>новогодний</small></div>
+      </article>
+      <article class="item rv" data-c="gift">
+        <div class="pic"><div class="clip"><img src="img/shtollen.jpg" alt="Штоллены в коробках-ёлочках" loading="lazy"></div><span class="no">10</span><span class="tag">Сезон</span></div>
+        <h3>Штоллены-ёлочки</h3>
+        <p>Рождественский штоллен с мандариновым конфитюром и тёмным бельгийским шоколадом.</p>
+        <div class="price"><b>1 300 ₽</b><small>в коробке-ёлочке</small></div>
+      </article>
+    </div>
+
+    <!-- меню и цены -->
+    <div class="menu-board rv">
+      <h3>Меню <em>и цены</em></h3>
+      <p class="sub">Сезонные позиции и актуальные цены уточняйте при заказе</p>
+      <div class="mcols">
+        <div class="mgroup">
+          <h4>Торты</h4>
+          <div class="row"><span class="n">Свадебный торт</span><span class="d"></span><span class="p">от 3 000 ₽/кг</span></div>
+          <div class="row"><span class="n">«Клубничный лимонад»<small>муссовый</small></span><span class="d"></span><span class="p">3 500 ₽/кг</span></div>
+          <div class="row"><span class="n">Муссовый бенто<small>400 г</small></span><span class="d"></span><span class="p">1 500 ₽</span></div>
+          <div class="row"><span class="n">Клубничный с творожным кремом<small>500 г / 1 кг</small></span><span class="d"></span><span class="p">1 500 / 3 000 ₽</span></div>
+          <div class="row"><span class="n">Медовик<small>сметанный крем, малиновое конфи · 500 г / 1 кг</small></span><span class="d"></span><span class="p">1 500 / 3 000 ₽</span></div>
+          <div class="row"><span class="n">Муравейник<small>800 г / 1 / 1,5 / 2 кг</small></span><span class="d"></span><span class="p">от 1 300 ₽</span></div>
+          <div class="row"><span class="n">«Чёрный лес»<small>шоколад, вишня, крем Шантильи</small></span><span class="d"></span><span class="p">по запросу</span></div>
+          <div class="row"><span class="n">«Малина-фисташка»<small>без глютена, на миндальной и рисовой муке</small></span><span class="d"></span><span class="p">по запросу</span></div>
+        </div>
+        <div class="mgroup">
+          <h4>Пирожные и выпечка</h4>
+          <div class="row"><span class="n">Муссовое пирожное</span><span class="d"></span><span class="p">350 ₽/шт</span></div>
+          <div class="row"><span class="n">Корпусные пирожные<small>набор, 6 вкусов, предзаказ</small></span><span class="d"></span><span class="p">1 500 ₽</span></div>
+          <div class="row"><span class="n">Макаронс</span><span class="d"></span><span class="p">110 ₽/шт</span></div>
+          <div class="row"><span class="n">Синнабон<small>2 шт</small></span><span class="d"></span><span class="p">360 ₽</span></div>
+          <div class="row"><span class="n">Орешки с начинкой<small>12 шт</small></span><span class="d"></span><span class="p">500 ₽</span></div>
+          <div class="row"><span class="n">Фирменная шарлотка</span><span class="d"></span><span class="p">600 ₽</span></div>
+          <div class="row"><span class="n">Шоколадная колбаса</span><span class="d"></span><span class="p">900 ₽</span></div>
+          <h4>Подарки и праздник</h4>
+          <div class="row"><span class="n">Пряник «Мамина брошка»<small>9×6 см</small></span><span class="d"></span><span class="p">300 ₽</span></div>
+          <div class="row"><span class="n">Комплименты гостям<small>печенье и макарон в инд. упаковке</small></span><span class="d"></span><span class="p">от 100 ₽/шт</span></div>
+          <div class="row"><span class="n">Оформление Candy bar</span><span class="d"></span><span class="p">по запросу</span></div>
+        </div>
+      </div>
+      <div class="fill">
+        <h4>Начинки</h4>
+        <p>Фисташка-малина<span>✦</span>Клубника<span>✦</span>Манго<span>✦</span>Вишня<span>✦</span>Малина<span>✦</span>Арахис<span>✦</span>Бобы тонка<span>✦</span>Вишня с кирш-Шантильи<span>✦</span>Малиновое конфи</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step rv"><div class="num">01</div><h4>Напишите или позвоните</h4><p>Расскажите о празднике, количестве гостей и пожеланиях к вкусу и декору.</p></div>
+      <div class="step rv"><div class="num">02</div><h4>Соберём ваш торт</h4><p>Подберём начинку, вес и оформление. Муссовые торты — по предварительной брони.</p></div>
+      <div class="step rv"><div class="num">03</div><h4>Самовывоз или доставка</h4><p>Заберите заказ в кондитерской на Родионова, 8 или закажите доставку по Челябинску.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ОБО МНЕ ============ -->
+<section class="block about-sec" id="about">
+  <div class="bigword" aria-hidden="true">Ольга</div>
+  <div class="about">
+    <!-- ФОТО ОЛЬГИ: замените <div class="ph">…</div> на <img src="img/olga.jpg" alt="Ольга Лазарева" style="position:relative;width:100%;height:100%;object-fit:cover"> -->
+    <div class="slot rv">
+      <div class="ph"><div>
+        <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#F1D08A" stroke-width="1"><rect x="3" y="6" width="18" height="14"/><circle cx="12" cy="13" r="4"/><path d="M8 6l2-3h4l2 3"/></svg>
+        <b>Здесь будет фото Ольги</b><small>место для портрета</small>
+      </div></div>
+    </div>
+    <div class="about-text rv">
+      <div class="kicker">03 — Обо мне</div>
+      <h2>Ольга <em>Лазарева</em></h2>
+      <p>Я кондитер из Челябинска. Делаю муссовые, свадебные и детские торты, пирожные, печенье и подарочные наборы, оформляю сладкие столы Candy bar.</p>
+      <div class="quote">Торт — это не просто десерт, а часть вашего праздника.</div>
+      <p>Поэтому каждый делаю вручную и подбираю вкус и декор под человека и событие. Работаю с бельгийским шоколадом, натуральными сливками и проверенными рецептами: капкейки — по рецепту лондонской кондитерской, мадлен — по оригинальному французскому.</p>
+      <p>Теперь у меня есть своя кондитерская на Родионова, 8. Заходите на кофе с десертом, а торт к празднику можно заказать прямо здесь.</p>
+      <div class="facts">
+        <div class="fact"><b>Свадьбы</b><span>многоярусные торты и угощения гостям</span></div>
+        <div class="fact"><b>Мусс и бисквит</b><span>авторские начинки</span></div>
+        <div class="fact"><b>Candy bar</b><span>сладкий стол под ключ</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ОТЗЫВЫ ============ -->
+<section class="block reviews" id="reviews">
+  <div class="head rv">
+    <div><div class="kicker">04 — Отзывы</div><h2>Отзывы <em>по кусочкам</em></h2></div>
+    <p>Каждый кусочек этого торта — история гостя. Выберите любой, чтобы прочитать.</p>
+  </div>
+  <div class="taste">
+    <div class="cake-box rv">
+      <svg id="cake" viewBox="-300 -300 600 600" aria-label="Торт из отзывов"></svg>
+      <div class="hint">Нажмите на кусочек</div>
+    </div>
+    <div class="tell rv" id="tell" aria-live="polite">
+      <div class="count"><b id="tNo">I</b><span id="tOf">кусочек из VIII</span></div>
+      <blockquote id="tText"></blockquote>
+      <div class="who" id="tWho"></div>
+      <div class="todo-note" id="tNote">Временный текст — заменить на настоящий отзыв</div>
+      <div class="ctrl">
+        <button id="prev" aria-label="Предыдущий отзыв"><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor"><path d="M20 6H1M6 1L1 6l5 5"/></svg></button>
+        <div class="bar"><i id="tBar"></i></div>
+        <button id="next" aria-label="Следующий отзыв"><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor"><path d="M0 6h19M14 1l5 5-5 5"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ КОНТАКТЫ ============ -->
+<section class="block" id="contacts">
+  <div class="contacts">
+    <div class="rv">
+      <div class="kicker">05 — Контакты</div>
+      <div class="bigaddr"><small>Челябинск</small>Родионова, <em>дом 8</em></div>
+      <div class="crow"><b>Часы работы</b><span class="soon">скоро добавим</span></div>
+      <div class="crow"><b>Телефон</b><a href="tel:+79193085957">+7 (919) 308-59-57</a></div>
+      <div class="crow"><b>Instagram</b><a href="https://www.instagram.com/konditer.lazareva/" target="_blank" rel="noopener">@konditer.lazareva</a></div>
+      <div class="crow"><b>Telegram</b><a href="https://t.me/+f5lyWpkmwm5lOTky" target="_blank" rel="noopener">Канал «Кондитер Ольга Лазарева»</a></div>
+      <div class="cbtns">
+        <a href="tel:+79193085957" class="btn solid corners">Позвонить <i class="arr"></i></a>
+        <a href="https://t.me/+f5lyWpkmwm5lOTky" target="_blank" rel="noopener" class="btn corners">Telegram <i class="arr"></i></a>
+      </div>
+    </div>
+    <div class="mapbox rv">
+      <div class="m"><iframe src="https://yandex.ru/map-widget/v1/?text=%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A0%D0%BE%D0%B4%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B0%2C%208&amp;z=16" title="Карта: Челябинск, ул. Родионова, 8" loading="lazy" allowfullscreen></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="brand" href="#top"><b>КОНДИТЕРСКАЯ</b><i>НА РОДИОНОВА, 8</i></a>
+  <span>Торты и десерты Ольги Лазаревой · Челябинск</span>
+  <a href="tel:+79193085957">+7 (919) 308-59-57</a>
+</footer>
+
+<script>
+/* ===== ОТЗЫВЫ =====
+   Когда появятся настоящие отзывы — замените text, author и note,
+   и поставьте real:true (пропадёт пометка «временный текст»). */
+const reviews = [
+  {text:"Здесь будет отзыв клиента: какой был праздник, как торт выглядел на столе и что сказали гости.", author:"Имя клиента", note:"свадьба", real:false},
+  {text:"Здесь будет отзыв клиента.", author:"Имя клиента", note:"день рождения", real:false},
+  {text:"Здесь будет отзыв клиента.", author:"Имя клиента", note:"", real:false},
+  {text:"Здесь будет отзыв клиента.", author:"Имя клиента", note:"", real:false},
+  {text:"Здесь будет отзыв клиента.", author:"Имя клиента", note:"", real:false},
+  {text:"Здесь будет отзыв клиента.", author:"Имя клиента", note:"", real:false},
+  {text:"Здесь будет отзыв клиента.", author:"Имя клиента", note:"", real:false},
+  {text:"Здесь будет отзыв клиента.", author:"Имя клиента", note:"", real:false},
+];
+
+const ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+const NS="http://www.w3.org/2000/svg", svg=document.getElementById('cake');
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+const n=reviews.length, step=2*Math.PI/n, R=205;
+const P=(a,r)=>[Math.cos(a)*r,Math.sin(a)*r];
+
+/* ---- материалы ---- */
+const defs=el('defs',{});
+defs.innerHTML=`
+  <radialGradient id="glaze" cx="-60" cy="-80" r="300" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#5A3426"/><stop offset=".45" stop-color="#3A1F16"/><stop offset="1" stop-color="#1E0F0A"/>
+  </radialGradient>
+  <linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFF0C2"/><stop offset=".45" stop-color="#E3B04B"/><stop offset="1" stop-color="#9C6E1E"/>
+  </linearGradient>
+  <radialGradient id="plate" r=".5">
+    <stop offset=".86" stop-color="#0B4A37"/><stop offset=".97" stop-color="#0E5A43"/><stop offset="1" stop-color="#06301F"/>
+  </radialGradient>
+  <radialGradient id="sheen" cx="-90" cy="-110" r="230" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="rasp" cx=".35" cy=".3" r=".7">
+    <stop offset="0" stop-color="#FF6F93"/><stop offset=".6" stop-color="#C0174A"/><stop offset="1" stop-color="#7A0B2C"/>
+  </radialGradient>
+  <filter id="velour" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="3" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .12  0 0 0 0 .05  0 0 0 0 .03  2.2 0 0 0 -.9" result="dark"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .55  0 0 0 0 .36  0 0 0 0 .28  0 2.2 0 0 -1.25" result="light"/>
+    <feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="dark"/><feMergeNode in="light"/></feMerge>
+    <feComposite in="m" in2="SourceGraphic" operator="in"/>
+  </filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="14"/></filter>`;
+
+/* ---- блюдо ---- */
+el('ellipse',{cx:0,cy:26,rx:268,ry:262,fill:'#000',opacity:.45,filter:'url(#soft)'});
+el('circle',{r:270,fill:'url(#plate)'});
+el('circle',{r:270,fill:'none',stroke:'url(#goldg)','stroke-width':1.4});
+el('circle',{r:252,fill:'none',stroke:'rgba(241,208,138,.35)','stroke-width':.8});
+const numerals=[];
+for(let i=0;i<n;i++){
+  const mid=i*step-Math.PI/2+step/2,[x,y]=P(mid,261);
+  const t=el('text',{x,y:y+5,'text-anchor':'middle',class:'numeral'});t.textContent=ROMAN[i];numerals.push(t);
+  const [tx,ty]=P(i*step-Math.PI/2,256),[tx2,ty2]=P(i*step-Math.PI/2,266);
+  el('line',{x1:tx,y1:ty,x2:tx2,y2:ty2,stroke:'rgba(241,208,138,.5)','stroke-width':1});
+}
+
+/* ---- кусочки ---- */
+const slices=[];
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+for(let i=0;i<n;i++){
+  const a0=i*step-Math.PI/2+.004, a1=(i+1)*step-Math.PI/2-.004, mid=(a0+a1)/2;
+  const g=el('g',{class:'slice',tabindex:0,role:'button','aria-label':'Отзыв '+(i+1)});
+  const L=el('g',{class:'lift'},g);
+  const [x0,y0]=P(a0,R),[x1,y1]=P(a1,R);
+  const d=`M0 0 L${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} Z`;
+  // боковина (видна при выдвижении): слои бисквита и крема
+  const side=el('g',{transform:'translate(0,9)'},L);
+  el('path',{d,fill:'#2A150E'},side);
+  el('path',{d,fill:'none',stroke:'#E9D8BC','stroke-width':2,transform:'translate(0,-3)',opacity:.7},side);
+  // велюровая глазурь
+  el('path',{class:'cut',d,fill:'url(#glaze)',filter:'url(#velour)'},L);
+  el('path',{d,fill:'url(#sheen)'},L);
+  // кромка из шоколадных капель-кенелей
+  for(let k=0;k<3;k++){
+    const a=a0+step*(k+.5)/3,[cx,cy]=P(a,R-17);
+    const rot=a*180/Math.PI+90;
+    el('ellipse',{cx,cy,rx:13,ry:8,transform:`rotate(${rot} ${cx} ${cy})`,fill:'#2B160F',stroke:'#4E2C1F','stroke-width':1},L);
+    el('ellipse',{cx:cx-2,cy:cy-2.5,rx:5,ry:2.2,transform:`rotate(${rot} ${cx} ${cy})`,fill:'#fff',opacity:.22},L);
+  }
+  // сусальное золото
+  for(let k=0;k<3;k++){
+    const a=a0+step*(.2+rnd()*.6), r=R*(.35+rnd()*.4),[gx,gy]=P(a,r),s=3+rnd()*4;
+    el('path',{d:`M${gx} ${gy-s} L${gx+s*.9} ${gy-s*.2} L${gx+s*.4} ${gy+s} L${gx-s} ${gy+s*.5} L${gx-s*.7} ${gy-s*.6}Z`,fill:'url(#goldg)',opacity:.95},L);
+  }
+  // малина на каждом втором кусочке
+  if(i%2===0){
+    const [bx,by]=P(mid,R*.58);
+    for(const [ox,oy] of [[0,0],[-5,-4],[5,-4],[-5,4],[5,4],[0,-8],[0,8],[-9,0],[9,0]]) el('circle',{cx:bx+ox,cy:by+oy,r:4.6,fill:'url(#rasp)'},L);
+    el('circle',{cx:bx-3,cy:by-4,r:2,fill:'#fff',opacity:.5},L);
+  } else {
+    const [bx,by]=P(mid,R*.6);
+    el('circle',{cx:bx,cy:by,r:8,fill:'#1C2340'},L); // голубика
+    el('circle',{cx:bx,cy:by,r:8,fill:'none',stroke:'#5B6B9A','stroke-width':1.2,opacity:.6},L);
+    el('circle',{cx:bx-2.5,cy:by-3,r:2,fill:'#fff',opacity:.35},L);
+  }
+  // тонкий золотой разрез
+  el('line',{x1:0,y1:0,x2:x0,y2:y0,stroke:'rgba(241,208,138,.55)','stroke-width':.8},L);
+  g.dataset.dx=Math.cos(mid)*46; g.dataset.dy=Math.sin(mid)*46;
+  g.addEventListener('click',()=>show(i));
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}});
+  slices.push(g);
+}
+// центр: золотой медальон
+el('circle',{r:34,fill:'#24120C',stroke:'url(#goldg)','stroke-width':1.5});
+const mono=el('text',{y:10,'text-anchor':'middle',style:'font:italic 600 30px "Cormorant Garamond",serif',fill:'url(#goldg)'});mono.textContent='ОЛ';
+
+let cur=-1;
+function show(i){
+  if(i===cur)return;
+  slices.forEach((s,k)=>{const on=k===i;s.classList.toggle('out',on);s.style.transform=on?`translate(${s.dataset.dx}px,${s.dataset.dy}px)`:'';});
+  numerals.forEach((t,k)=>t.classList.toggle('on',k===i));
+  // выдвинутый кусочек — поверх остальных
+  svg.appendChild(slices[i]);
+  cur=i;const r=reviews[i],tell=document.getElementById('tell');
+  tell.classList.remove('swap');void tell.offsetWidth;tell.classList.add('swap');
+  document.getElementById('tNo').textContent=ROMAN[i];
+  document.getElementById('tOf').textContent='кусочек из '+ROMAN[n-1];
+  document.getElementById('tText').textContent=r.text;
+  document.getElementById('tWho').innerHTML=r.author+(r.note?'<small>'+r.note+'</small>':'');
+  document.getElementById('tNote').style.display=r.real?'none':'inline-block';
+  document.getElementById('tBar').style.width=((i+1)/n*100)+'%';
+}
+document.getElementById('next').onclick=()=>show((cur+1)%n);
+document.getElementById('prev').onclick=()=>show((cur-1+n)%n);
+show(0);
+
+/* ===== фильтр ===== */
+document.getElementById('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=b.dataset.f;
+  document.querySelectorAll('#grid .item').forEach(c=>{
+    c.hidden=f!=='all'&&!c.dataset.c.split(' ').includes(f);
+    c.classList.toggle('wide',c.dataset.wide!=='0'&&f==='all'&&c===document.querySelector('#grid .item'));
+  });
+});
+
+/* ===== заставка: прогресс прокрутки ===== */
+const hero=document.querySelector('.hero'),stage=document.getElementById('stage'),nav=document.getElementById('nav');
+function onScroll(){
+  const p=Math.min(1,Math.max(0,scrollY/(hero.offsetHeight-innerHeight)));
+  stage.style.setProperty('--p',p.toFixed(3));
+  nav.classList.toggle('solid',scrollY>innerHeight*.6);
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ===== меню на телефоне ===== */
+const links=document.getElementById('links'),burger=document.getElementById('burger');
+burger.onclick=()=>{links.classList.toggle('open');burger.classList.toggle('x')};
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');burger.classList.remove('x')}});
+
+/* ===== появление ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+</script>
+</body>
+</html>
