@@ -245,7 +245,17 @@ section.block{padding:clamp(80px,12vw,150px) var(--gutter)}
 .mapbox{position:relative;min-height:480px}
 .mapbox::before{content:"";position:absolute;inset:0;border:1px solid var(--gold);transform:translate(16px,16px)}
 .mapbox .m{position:relative;height:100%;min-height:480px;background:var(--deep);overflow:hidden}
-.mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.75) contrast(1.05)}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.mapbox .pin{position:absolute;left:50%;top:44%;transform:translate(-50%,-100%);text-align:center;pointer-events:none}
+.mapbox .pin i{display:block;width:46px;height:46px;margin:0 auto;background:var(--gold);border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 10px 24px rgba(0,0,0,.45);animation:bob 2.4s ease-in-out infinite}
+.mapbox .pin i::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--ink)}
+@keyframes bob{50%{transform:rotate(-45deg) translate(4px,-4px)}}
+.mapbox .pin b{display:inline-block;margin-top:14px;background:var(--ink);border:1px solid var(--gold);padding:9px 14px 8px;font:500 12px/1 var(--brut);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);white-space:nowrap}
+.mapbox .pulse{position:absolute;left:50%;top:44%;width:120px;height:40px;transform:translate(-50%,-50%);border:1px solid var(--gold);border-radius:50%;animation:pulse 2.4s ease-out infinite;opacity:0}
+@keyframes pulse{0%{opacity:.8;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
+.mapbox .go{position:absolute;left:24px;right:24px;bottom:24px;display:flex;gap:12px;flex-wrap:wrap}
+.mapbox .go .btn{flex:1 1 180px;justify-content:space-between;background:rgba(4,36,28,.85)}
+.mapbox .go .btn.solid{background:var(--gold)}
 
 footer{border-top:1px solid var(--line);padding:46px var(--gutter);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
   font:400 12px/1.6 var(--brut);letter-spacing:.24em;text-transform:uppercase;color:var(--bone-dim)}
@@ -510,6 +520,7 @@ footer a{text-decoration:none}
     <div class="rv">
       <div class="kicker">04 — Контакты</div>
       <div class="bigaddr"><small>Челябинск</small>Родионова, <em>дом 8</em></div>
+      <div class="crow"><b>Адрес</b><a href="https://yandex.ru/maps/?text=%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A0%D0%BE%D0%B4%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B0%2C%208" target="_blank" rel="noopener">Челябинск, ул. Родионова, 8</a></div>
       <div class="crow"><b>Часы работы</b><span class="soon">скоро добавим</span></div>
       <div class="crow"><b>Телефон</b><a href="tel:+79193085957">+7 (919) 308-59-57</a></div>
       <div class="crow"><b>Instagram</b><a href="https://www.instagram.com/konditer.lazareva/" target="_blank" rel="noopener">@konditer.lazareva</a></div>
@@ -520,7 +531,31 @@ footer a{text-decoration:none}
       </div>
     </div>
     <div class="mapbox rv">
-      <div class="m"><iframe src="https://yandex.ru/map-widget/v1/?text=%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A0%D0%BE%D0%B4%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B0%2C%208&amp;z=16" title="Карта: Челябинск, ул. Родионова, 8" loading="lazy" allowfullscreen></iframe></div>
+      <div class="m">
+        <svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="480" fill="#06301F"/>
+          <g fill="#0A3D2C" stroke="rgba(241,208,138,.08)">
+            <rect x="20" y="20" width="150" height="110"/><rect x="200" y="20" width="170" height="110"/><rect x="400" y="20" width="180" height="110"/>
+            <rect x="20" y="160" width="150" height="140"/><rect x="400" y="160" width="180" height="140"/>
+            <rect x="20" y="330" width="150" height="130"/><rect x="200" y="330" width="170" height="130"/><rect x="400" y="330" width="180" height="130"/>
+            <rect x="200" y="160" width="170" height="140" fill="#0E5A43" stroke="rgba(241,208,138,.4)"/>
+          </g>
+          <g stroke="rgba(241,208,138,.28)" stroke-width="2" fill="none">
+            <path d="M0 145H600M0 315H600M185 0V480M385 0V480"/>
+          </g>
+          <path d="M-20 470 C150 420 260 440 380 400 S560 330 640 300" stroke="#0B6E4F" stroke-width="26" fill="none" opacity=".55"/>
+          <g font-family="Oswald,sans-serif" font-size="12" letter-spacing="3" fill="rgba(244,235,221,.55)">
+            <text x="210" y="140">УЛ. РОДИОНОВА</text>
+            <text x="396" y="112" transform="rotate(-90 396 112)">ПРОЕЗД</text>
+          </g>
+        </svg>
+        <span class="pulse"></span>
+        <div class="pin"><i></i><b>Кондитерская · Родионова, 8</b></div>
+        <div class="go">
+          <a class="btn solid" href="https://yandex.ru/maps/?text=%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A0%D0%BE%D0%B4%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B0%2C%208" target="_blank" rel="noopener">Яндекс.Карты <i class="arr"></i></a>
+          <a class="btn" href="https://2gis.ru/chelyabinsk/search/%D0%A0%D0%BE%D0%B4%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%D0%B0%208" target="_blank" rel="noopener">2ГИС <i class="arr"></i></a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
